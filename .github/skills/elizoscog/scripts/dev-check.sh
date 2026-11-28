@@ -11,7 +11,7 @@ if (( $# > 1 )); then
   exit 2
 fi
 
-cd -- "${1:-.}"
+CDPATH= cd -- "${1:-.}"
 if [[ ! -f test_integration_basic.py || ! -f src/bridges/elizaos_opencog.py ]]; then
   printf 'Expected an elizoscog checkout: %s\n' "$PWD" >&2
   exit 2
